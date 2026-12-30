@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>我的追劇清單</title>
+  <style>
+    :root {
+      --bg: #141210;
+      --surface: #1e1b18;
+      --surface-2: #282420;
+      --border: #332e29;
+      --text: #f3ece4;
+      --muted: #9e9386;
+      --gold: #f0ccb2;
+      --gold-text: #1c1814;
+      --green: #1e7a56;
+      --danger: #d96b6b;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(20, 18, 16, 0.94);
+      backdrop-filter: blur(12px);
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .status-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      margin-bottom: 10px;
+    }
+    .status-tab {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 14px; font-weight: 600; padding: 8px 4px;
+      border-radius: 10px; cursor: pointer;
+    }
+    .status-tab.active { background: var(--gold); color: var(--gold-text); }
+    .chips {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { border-color: var(--gold); color: var(--gold); background: rgba(240,204,178,0.1); }
+    .search-row { margin-top: 8px; display: flex; gap: 8px; }
+    .search-row input {
+      flex: 1; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: 8px 12px; font-size: 13px;
+    }
+
+    .list {
+      display: grid; grid-template-columns: 1fr; gap: 10px;
+      padding: 14px; max-width: 720px; margin: 0 auto;
+    }
+    .empty {
+      text-align: center; color: var(--muted); padding: 60px 20px; font-size: 14px; line-height: 1.7;
+    }
+    .card {
+      background: var(--
